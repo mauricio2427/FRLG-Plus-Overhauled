@@ -742,7 +742,7 @@ static void LoadKeySystemMenuItemNames(void)
     {
         for (i = 0; i < MENUITEM_COUNT2; i++)
         {
-            AddTextPrinterParameterized(WIN_KEYS, 2, sKeySystemMenuItemsNames[i + MENUITEM_COUNT], 8, (u8)((i * (GetFontAttribute(2, FONTATTR_MAX_LETTER_HEIGHT))) + 2) - i, TEXT_SKIP_DRAW, NULL);    
+            AddTextPrinterParameterized(WIN_KEYS, 2, sKeySystemSubMenuItemsNames[i], 8, (u8)((i * (GetFontAttribute(2, FONTATTR_MAX_LETTER_HEIGHT))) + 2) - i, TEXT_SKIP_DRAW, NULL);
         }
     }
 }
