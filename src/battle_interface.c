@@ -771,6 +771,14 @@ static void UpdateLvlInHealthbox(u8 healthboxSpriteId, u8 lvl)
 
     objVram = ConvertIntToDecimalStringN(text + 2, lvl, STR_CONV_MODE_LEFT_ALIGN, 3);
     xPos = 5 * (3 - (objVram - (text + 2)));
+#ifdef SPANISH
+    // Move "Nv" 1 pixel to the left, so the number stays in place. Level 100 needs no gap, so xPos is never 0 here
+    if (DoesLevelNeedGap(lvl))
+    {
+        ConvertLevelToStringWithGap(text + 2, lvl);
+        xPos--;
+    }
+#endif
 
     windowTileData = AddTextPrinterAndCreateWindowOnHealthbox(text, xPos, 3, &windowId);
     spriteTileNum = gSprites[healthboxSpriteId].oam.tileNum * TILE_SIZE_4BPP;

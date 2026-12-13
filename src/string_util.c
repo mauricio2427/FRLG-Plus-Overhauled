@@ -217,6 +217,29 @@ u8 *ConvertIntToDecimalStringN(u8 *dest, s32 value, enum StringConvertMode mode,
     return dest;
 }
 
+#ifdef SPANISH
+// The small "Nv" glyph fills its 8 pixels, so it touches the number that follows.
+// The digit 1 is the exception: its glyph already starts with an empty column.
+bool8 DoesLevelNeedGap(u8 level)
+{
+    while (level >= 10)
+        level /= 10;
+    return level != 1;
+}
+
+// Writes the level to go right after a small "Nv" glyph, with 1 pixel between them
+u8 *ConvertLevelToStringWithGap(u8 *dest, u8 level)
+{
+    if (DoesLevelNeedGap(level))
+    {
+        *dest++ = EXT_CTRL_CODE_BEGIN;
+        *dest++ = EXT_CTRL_CODE_CLEAR;
+        *dest++ = 1;
+    }
+    return ConvertIntToDecimalStringN(dest, level, STR_CONV_MODE_LEFT_ALIGN, 3);
+}
+#endif
+
 u8 *ConvertIntToHexStringN(u8 *dest, s32 value, enum StringConvertMode mode, u8 n)
 {
     enum { WAITING_FOR_NONZERO_DIGIT, WRITING_DIGITS, WRITING_SPACES } state;
