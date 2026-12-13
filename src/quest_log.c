@@ -1413,6 +1413,10 @@ void QL_UpdateObject(struct Sprite *sprite)
 
 void QuestLogRecordNPCStep(u8 localId, u8 mapNum, u8 mapGroup, u8 movementActionId)
 {
+    // The follower doesn't appear in the playback, and its local id doesn't fit in sMovementScripts
+    if (localId == OBJ_EVENT_ID_FOLLOWER)
+        return;
+
     if (!RecordHeadAtEndOfEntryOrScriptContext2Enabled())
     {
         sCurSceneActions[gQuestLogCurActionIdx].duration = sNextActionDelay;
@@ -1659,12 +1663,14 @@ void QL_TryRunActions(void)
                     switch (sCurSceneActions[gQuestLogCurActionIdx].type)
                     {
                     case QL_ACTION_MOVEMENT:
-                        // NPC movement action
-                        sMovementScripts[sCurSceneActions[gQuestLogCurActionIdx].data.a.localId][0] = sCurSceneActions[gQuestLogCurActionIdx].data.a.movementActionId;
+                        // NPC movement action. Older saves may have steps of the follower, which are ignored
+                        if (sCurSceneActions[gQuestLogCurActionIdx].data.a.localId < ARRAY_COUNT(sMovementScripts))
+                            sMovementScripts[sCurSceneActions[gQuestLogCurActionIdx].data.a.localId][0] = sCurSceneActions[gQuestLogCurActionIdx].data.a.movementActionId;
                         break;
                     case QL_ACTION_GFX_CHANGE:
                         // State transition
-                        sMovementScripts[sCurSceneActions[gQuestLogCurActionIdx].data.b.localId][1] = sCurSceneActions[gQuestLogCurActionIdx].data.b.gfxState;
+                        if (sCurSceneActions[gQuestLogCurActionIdx].data.b.localId < ARRAY_COUNT(sMovementScripts))
+                            sMovementScripts[sCurSceneActions[gQuestLogCurActionIdx].data.b.localId][1] = sCurSceneActions[gQuestLogCurActionIdx].data.b.gfxState;
                         break;
                     case QL_ACTION_INPUT:
                         // Player input
