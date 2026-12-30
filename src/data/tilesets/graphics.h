@@ -174,6 +174,29 @@ const u16 gTilesetPalettes_FuchsiaCity[][16] =
 	INCBIN_U16("data/tilesets/secondary/fuchsia_city/palettes/15.gbapal"),
 };
 
+// Safari Zone north east: FRLG+'s original Fuchsia City tileset, on top of the current General one
+const u32 gTilesetTiles_SafariZoneNorthEast[] = INCBIN_U32("data/tilesets/secondary/safari_zone_north_east/tiles.4bpp.lz");
+
+const u16 gTilesetPalettes_SafariZoneNorthEast[][16] =
+{
+	INCBIN_U16("data/tilesets/secondary/safari_zone_north_east/palettes/00.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/safari_zone_north_east/palettes/01.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/safari_zone_north_east/palettes/02.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/safari_zone_north_east/palettes/03.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/safari_zone_north_east/palettes/04.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/safari_zone_north_east/palettes/05.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/safari_zone_north_east/palettes/06.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/safari_zone_north_east/palettes/07.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/safari_zone_north_east/palettes/08.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/safari_zone_north_east/palettes/09.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/safari_zone_north_east/palettes/10.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/safari_zone_north_east/palettes/11.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/safari_zone_north_east/palettes/12.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/safari_zone_north_east/palettes/13.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/safari_zone_north_east/palettes/14.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/safari_zone_north_east/palettes/15.gbapal"),
+};
+
 const u32 gTilesetTiles_CinnabarIsland[] = INCBIN_U32("data/tilesets/secondary/cinnabar_island/tiles.4bpp.lz");
 
 const u16 gTilesetPalettes_CinnabarIsland[][16] =

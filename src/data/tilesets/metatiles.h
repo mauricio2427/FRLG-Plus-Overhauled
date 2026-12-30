@@ -25,6 +25,9 @@ const u32 gMetatileAttributes_CeladonCity[] = INCBIN_U32("data/tilesets/secondar
 const u16 gMetatiles_FuchsiaCity[] = INCBIN_U16("data/tilesets/secondary/fuchsia_city/metatiles.bin");
 const u32 gMetatileAttributes_FuchsiaCity[] = INCBIN_U32("data/tilesets/secondary/fuchsia_city/metatile_attributes.bin");
 
+const u16 gMetatiles_SafariZoneNorthEast[] = INCBIN_U16("data/tilesets/secondary/safari_zone_north_east/metatiles.bin");
+const u32 gMetatileAttributes_SafariZoneNorthEast[] = INCBIN_U32("data/tilesets/secondary/safari_zone_north_east/metatile_attributes.bin");
+
 const u16 gMetatiles_CinnabarIsland[] = INCBIN_U16("data/tilesets/secondary/cinnabar_island/metatiles.bin");
 const u32 gMetatileAttributes_CinnabarIsland[] = INCBIN_U32("data/tilesets/secondary/cinnabar_island/metatile_attributes.bin");
 

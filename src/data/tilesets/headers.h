@@ -98,6 +98,17 @@ const struct Tileset gTileset_FuchsiaCity =
 	.callback = 0x0
 };
 
+const struct Tileset gTileset_SafariZoneNorthEast =
+{
+	.isCompressed = TRUE,
+	.isSecondary = TRUE,
+	.tiles = gTilesetTiles_SafariZoneNorthEast,
+	.palettes = gTilesetPalettes_SafariZoneNorthEast,
+	.metatiles = gMetatiles_SafariZoneNorthEast,
+	.metatileAttributes = gMetatileAttributes_SafariZoneNorthEast,
+	.callback = 0x0
+};
+
 const struct Tileset gTileset_CinnabarIsland = 
 {
 	.isCompressed = TRUE,
