@@ -4521,7 +4521,7 @@
       "border_width": 3,
       "border_height": 2,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_FuchsiaCity",
+      "secondary_tileset": "gTileset_SafariZoneNorthEast",
       "border_filepath": "data/layouts/SafariZone_NorthEast/border.bin",
       "blockdata_filepath": "data/layouts/SafariZone_NorthEast/map.bin"
     },
