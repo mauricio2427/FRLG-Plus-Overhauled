@@ -174,7 +174,8 @@ const u16 gTilesetPalettes_FuchsiaCity[][16] =
 	INCBIN_U16("data/tilesets/secondary/fuchsia_city/palettes/15.gbapal"),
 };
 
-// Safari Zone north east: FRLG+'s original Fuchsia City tileset, on top of the current General one
+// Safari Zone north east and north west: FRLG+'s original Fuchsia City tileset, on top of the
+// current General one and with the current rest house
 const u32 gTilesetTiles_SafariZoneNorthEast[] = INCBIN_U32("data/tilesets/secondary/safari_zone_north_east/tiles.4bpp.lz");
 
 const u16 gTilesetPalettes_SafariZoneNorthEast[][16] =

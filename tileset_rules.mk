@@ -160,7 +160,7 @@ $(TILESETGFXDIR)/secondary/fuchsia_city/tiles.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -num_tiles 320
 
 $(TILESETGFXDIR)/secondary/safari_zone_north_east/tiles.4bpp: %.4bpp: %.png
-	$(GFX) $< $@ -num_tiles 320
+	$(GFX) $< $@ -num_tiles 345 -Wnum_tiles
 
 $(TILESETGFXDIR)/secondary/mart/tiles.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -num_tiles 36 -Wnum_tiles
