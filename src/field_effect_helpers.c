@@ -384,7 +384,9 @@ void UpdateShadowFieldEffect(struct Sprite *sprite)
     {
         objectEvent = &gObjectEvents[objectEventId];
         linkedSprite = &gSprites[objectEvent->spriteId];
-        sprite->oam.priority = linkedSprite->oam.priority;
+        // (not over everything with who is teleporting: it stays on the ground)
+        if (OW_OBJECT_VANILLA_SHADOWS || !objectEvent->fixedPriority || linkedSprite->oam.priority != 0)
+            sprite->oam.priority = linkedSprite->oam.priority;
         sprite->x = linkedSprite->x;
         sprite->y = linkedSprite->y + sprite->data[3];
         // Shadows are semi-transparent; hide them while the forest map preview uses the blend registers
