@@ -2236,9 +2236,11 @@ static void Task_TeleportWarpOutPlayerAnim(u8 taskId)
         TeleportAnim_RotatePlayer(object, &tRotationTimer);
         tYdeflection -= tDeltaY;
         tDeltaY += 3;
-        sprite->y = tYdeflection >> 4;
-        if (sprite->y + (s16)gTotalCameraPixelOffsetY < -32)
+        // Only the picture goes up: the shadow stays on the ground, at sprite->y
+        sprite->y2 = (tYdeflection >> 4) - sprite->y;
+        if (sprite->y + sprite->y2 + (s16)gTotalCameraPixelOffsetY < -32)
         {
+            object->noShadow = TRUE; // until the player is spawned in the next map
             tState++;
         }
         break;
@@ -2291,10 +2293,10 @@ static void Task_TeleportWarpInPlayerAnim(u8 taskId)
         {
             tDeltaY = 4;
         }
-        sprite->y = tYdeflection >> 4;
-        if (sprite->y >= tYpos)
+        sprite->y2 = (tYdeflection >> 4) - tYpos;
+        if (sprite->y2 >= 0)
         {
-            sprite->y = tYpos;
+            sprite->y2 = 0;
             tLandingDelay = 0;
             tState++;
         }
